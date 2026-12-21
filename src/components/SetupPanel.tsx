@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import type { AdminStateSnapshot } from '../types';
 
-const STUDIO_BANNER_SRC = '/src/assets/images/briefly_studio_banner_1797872794786.jpg';
+const STUDIO_BANNER_SRC = `${import.meta.env.BASE_URL}src/assets/images/briefly_studio_banner_1797872794786.jpg`;
 
 interface SetupPanelProps {
   state: AdminStateSnapshot;

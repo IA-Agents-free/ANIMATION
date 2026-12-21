@@ -4,7 +4,7 @@ import { Award, ExternalLink, Medal, RotateCw, Trophy } from 'lucide-react';
 import type { LeaderboardEntry, PodiumPayload } from '../types';
 import { useLiveChannel } from '../hooks/useLiveChannel';
 
-const PODIUM_STAGE_SRC = '/src/assets/images/briefly_podium_stage_1797872796526.jpg';
+const PODIUM_STAGE_SRC = `${import.meta.env.BASE_URL}src/assets/images/briefly_podium_stage_1797872796526.jpg`;
 
 interface PodiumViewProps {
   onBackToAdmin: () => void;

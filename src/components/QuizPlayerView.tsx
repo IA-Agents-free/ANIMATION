@@ -13,7 +13,7 @@ import {
 import type { PlayerSessionPayload, QuizPhase } from '../types';
 import { useLiveChannel } from '../hooks/useLiveChannel';
 
-const STUDIO_BANNER_SRC = '/src/assets/images/briefly_studio_banner_1797872794786.jpg';
+const STUDIO_BANNER_SRC = `${import.meta.env.BASE_URL}src/assets/images/briefly_studio_banner_1797872794786.jpg`;
 
 interface QuizPlayerViewProps {
   onOpenPodium: () => void;
