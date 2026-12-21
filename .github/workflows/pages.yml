@@ -41,6 +41,9 @@ jobs:
       - name: Build website
         run: npm run build
 
+      - name: Verify GitHub Pages asset paths
+        run: grep -Eq '(src|href)="/ANIMATION/assets/' dist/index.html
+
       - name: Verify the production server
         run: |
           env -u GITHUB_ACTIONS npm start > /tmp/briefly-server.log 2>&1 &

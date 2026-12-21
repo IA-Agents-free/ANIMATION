@@ -6,7 +6,10 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: process.env.GITHUB_ACTIONS === 'true' ? '/ANIMATION/' : '/',
+    base:
+      process.env.GITHUB_PAGES === 'true' || process.env.GITHUB_ACTIONS === 'true'
+        ? '/ANIMATION/'
+        : '/',
     plugins: [
       react(),
       tailwindcss(),
