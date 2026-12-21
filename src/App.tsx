@@ -7,6 +7,7 @@ import { SetupPanel } from './components/SetupPanel';
 import { AdminPanel } from './components/AdminPanel';
 import { QuizPlayerView } from './components/QuizPlayerView';
 import { PodiumView } from './components/PodiumView';
+import { StaticSitePreview } from './components/StaticSitePreview';
 
 function parseViewFromUrl(): AppView | null {
   const params = new URLSearchParams(window.location.search);
@@ -95,31 +96,22 @@ export default function App() {
   }
 
   if (loadError) {
+    if (isGitHubPages) {
+      return <StaticSitePreview />;
+    }
+
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#F6F7F9] px-4">
         <div className="max-w-xl rounded-xl border border-amber-200 bg-white p-6 text-center space-y-4 sm:p-8">
-          <h1 className="text-xl font-semibold text-slate-900">
-            {isGitHubPages ? 'Serveur de quiz non disponible ici' : 'Erreur de connexion'}
-          </h1>
-          {isGitHubPages ? (
-            <p className="text-sm leading-relaxed text-slate-600">
-              Cette adresse GitHub Pages peut afficher le site, mais elle n’héberge pas le serveur
-              nécessaire au quiz, à Discord et à la configuration. Ouvre le projet dans Google AI
-              Studio et utilise <strong>Deploy app</strong> pour publier l’application complète.
-              C’est l’adresse fournie après ce déploiement qu’il faudra utiliser.
-            </p>
-          ) : (
-            <p className="text-sm text-slate-600">{loadError}</p>
-          )}
-          {!isGitHubPages && (
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-              className="cursor-pointer rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
-            >
-              Réessayer
-            </button>
-          )}
+          <h1 className="text-xl font-semibold text-slate-900">Erreur de connexion</h1>
+          <p className="text-sm text-slate-600">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="cursor-pointer rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
+          >
+            Réessayer
+          </button>
         </div>
       </div>
     );
