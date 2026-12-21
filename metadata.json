@@ -1,0 +1,6 @@
+{
+  "name": "Briefly ANIMATION",
+  "description": "Plateforme complète d'animation et de gestion de quiz Discord interactifs sur l'actualité de la veille, avec bot connecté en direct, génération IA des questions et podium animé.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
